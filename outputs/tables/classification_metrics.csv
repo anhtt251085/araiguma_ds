@@ -1,0 +1,16 @@
+target,model,accuracy,f1_macro,n_train,n_test,roc_auc
+sex,logistic,1.0,1.0,700,89,1.0
+sex,random_forest,1.0,1.0,700,89,1.0
+sex,xgboost,1.0,1.0,700,89,1.0
+sex,lightgbm,1.0,1.0,700,89,1.0
+sex,catboost,1.0,1.0,700,89,1.0
+age_class,logistic,1.0,1.0,718,89,
+age_class,random_forest,1.0,1.0,718,89,
+age_class,xgboost,1.0,1.0,718,89,
+age_class,lightgbm,1.0,1.0,718,89,
+age_class,catboost,1.0,1.0,718,89,
+high_risk_district,logistic,0.9662921348314607,0.9024479356960176,718,89,1.0
+high_risk_district,random_forest,1.0,1.0,718,89,1.0
+high_risk_district,xgboost,0.9550561797752809,0.8626543209876543,718,89,0.9962025316455697
+high_risk_district,lightgbm,0.9887640449438202,0.9705395564382655,718,89,1.0
+high_risk_district,catboost,0.9550561797752809,0.8626543209876543,718,89,0.9962025316455696

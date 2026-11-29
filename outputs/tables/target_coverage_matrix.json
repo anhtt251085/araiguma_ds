@@ -1,0 +1,90 @@
+[
+  {
+    "target": "Encounter intensity (effort × phenology)",
+    "role": "science",
+    "method": "intensity_model Poisson GLM",
+    "artifact": "outputs/tables/intensity_effort_glm.csv",
+    "status": "available",
+    "verdict": "artifact present"
+  },
+  {
+    "target": "Habitat selection (blocked RSF GLM)",
+    "role": "science",
+    "method": "habitat_model independent background",
+    "artifact": "outputs/tables/habitat_rsf_metrics.csv",
+    "status": "available",
+    "verdict": "artifact present"
+  },
+  {
+    "target": "Prospective trap siting",
+    "role": "science",
+    "method": "optimization holdout-year coverage",
+    "artifact": "outputs/tables/trap_prospective.csv",
+    "status": "available",
+    "verdict": "artifact present"
+  },
+  {
+    "target": "Spatio-temporal hotspot (lattice + zeros)",
+    "role": "science",
+    "method": "st_hotspot Poisson vs naive",
+    "artifact": "outputs/predictions/hotspot_forecast_grid.csv",
+    "status": "available",
+    "verdict": "artifact present"
+  },
+  {
+    "target": "Wildlife population structure (descriptive)",
+    "role": "science",
+    "method": "insights + pop_structure",
+    "artifact": "outputs/tables/pop_structure_sex_ratio_by_year.csv",
+    "status": "available",
+    "verdict": "artifact present"
+  },
+  {
+    "target": "Capture-intensity day proxy (not trap success)",
+    "role": "science",
+    "method": "intensity_risk PROXY",
+    "artifact": "outputs/tables/intensity_risk_metrics.csv",
+    "status": "available",
+    "verdict": "artifact present"
+  },
+  {
+    "target": "Seasonal / weather associations",
+    "role": "science",
+    "method": "insights + behavior_glm",
+    "artifact": "outputs/tables/behavior_glm_daily.csv",
+    "status": "available",
+    "verdict": "artifact present"
+  },
+  {
+    "target": "Body condition (descriptive BCI + Moran)",
+    "role": "science",
+    "method": "BCI + Moran bci_residual",
+    "artifact": "outputs/tables/morans_i_bci.json",
+    "status": "available",
+    "verdict": "artifact present"
+  },
+  {
+    "target": "Citywide monthly counts (Prophet vs naive)",
+    "role": "diagnostic",
+    "method": "log1p Prophet + seasonal naive + persistence",
+    "artifact": "outputs/tables/forecast_backtest_summary.csv",
+    "status": "diagnostic_only",
+    "verdict": "seasonal_naive MAE-wins vs Prophet (6.2 vs 9.2); Prophet kept as comparator; DSS yhat uses the winner; not a trap-siting claim"
+  },
+  {
+    "target": "GIS decision support",
+    "role": "tooling",
+    "method": "Folium + GeoPackage",
+    "artifact": "outputs/gis/captures.geojson",
+    "status": "available",
+    "verdict": "artifact present"
+  },
+  {
+    "target": "Publication pack",
+    "role": "tooling",
+    "method": "publication pack",
+    "artifact": "outputs/reports/manuscript_methods.md",
+    "status": "available",
+    "verdict": "tooling artifact"
+  }
+]

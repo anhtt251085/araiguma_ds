@@ -1,0 +1,6 @@
+target,model,accuracy,f1_macro,n_train,n_test,roc_auc,note,threshold_q75
+high_intensity_day,logistic,0.5535714285714286,0.3563218390804598,429,56,0.58,proxy_high_intensity_day_NOT_trap_success,2.0
+high_intensity_day,random_forest,0.5892857142857143,0.46489405899459907,429,56,0.616774193548387,proxy_high_intensity_day_NOT_trap_success,2.0
+high_intensity_day,xgboost,0.5535714285714286,0.4424532058940661,429,56,0.6038709677419355,proxy_high_intensity_day_NOT_trap_success,2.0
+high_intensity_day,lightgbm,0.5535714285714286,0.4424532058940661,429,56,0.561290322580645,proxy_high_intensity_day_NOT_trap_success,2.0
+high_intensity_day,catboost,0.5892857142857143,0.46489405899459907,429,56,0.6019354838709676,proxy_high_intensity_day_NOT_trap_success,2.0

@@ -1,0 +1,6 @@
+weather,landscape,pearson_r
+temperature_2m,dist_farm_m,0.0016124387962120298
+temperature_2m,dist_water_m,0.07517436477794176
+temperature_2m,dist_forest_m,0.04122992827987875
+temperature_2m,dist_city_center_m,-0.046451455866249325
+temperature_2m,habitat_suitability,-0.1308460280792358

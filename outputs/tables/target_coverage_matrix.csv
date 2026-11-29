@@ -1,0 +1,12 @@
+target,role,method,artifact,status,verdict
+Encounter intensity (effort × phenology),science,intensity_model Poisson GLM,outputs/tables/intensity_effort_glm.csv,available,artifact present
+Habitat selection (blocked RSF GLM),science,habitat_model independent background,outputs/tables/habitat_rsf_metrics.csv,available,artifact present
+Prospective trap siting,science,optimization holdout-year coverage,outputs/tables/trap_prospective.csv,available,artifact present
+Spatio-temporal hotspot (lattice + zeros),science,st_hotspot Poisson vs naive,outputs/predictions/hotspot_forecast_grid.csv,available,artifact present
+Wildlife population structure (descriptive),science,insights + pop_structure,outputs/tables/pop_structure_sex_ratio_by_year.csv,available,artifact present
+Capture-intensity day proxy (not trap success),science,intensity_risk PROXY,outputs/tables/intensity_risk_metrics.csv,available,artifact present
+Seasonal / weather associations,science,insights + behavior_glm,outputs/tables/behavior_glm_daily.csv,available,artifact present
+Body condition (descriptive BCI + Moran),science,BCI + Moran bci_residual,outputs/tables/morans_i_bci.json,available,artifact present
+Citywide monthly counts (Prophet vs naive),diagnostic,log1p Prophet + seasonal naive + persistence,outputs/tables/forecast_backtest_summary.csv,diagnostic_only,seasonal_naive MAE-wins vs Prophet (6.2 vs 9.2); Prophet kept as comparator; DSS yhat uses the winner; not a trap-siting claim
+GIS decision support,tooling,Folium + GeoPackage,outputs/gis/captures.geojson,available,artifact present
+Publication pack,tooling,publication pack,outputs/reports/manuscript_methods.md,available,tooling artifact

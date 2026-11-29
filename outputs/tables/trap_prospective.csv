@@ -1,0 +1,7 @@
+method,holdout_year,n_train,n_test,n_traps,coverage_share,radius_m,eval
+random,2025,481,215,25,0.16744186046511628,500.0,prospective_holdout_year
+kde_only,2025,481,215,25,0.14883720930232558,500.0,prospective_holdout_year
+st_only,2025,481,215,25,0.17209302325581396,500.0,prospective_holdout_year
+rsf_only,2025,481,215,25,0.14418604651162792,500.0,prospective_holdout_year
+blend_default,2025,481,215,25,0.15348837209302327,500.0,prospective_holdout_year
+blend_equal,2025,481,215,25,0.15348837209302327,500.0,prospective_holdout_year

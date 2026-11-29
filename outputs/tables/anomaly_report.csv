@@ -1,0 +1,5 @@
+flag,n_flagged,share
+anomaly_iforest,40,0.04956629491945477
+anomaly_geocode_cluster,586,0.7261462205700124
+anomaly_temporal_spike,0,0.0
+bci_outlier,18,0.022304832713754646

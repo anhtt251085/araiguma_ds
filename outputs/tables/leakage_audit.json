@@ -1,0 +1,38 @@
+{
+  "excluded_by_target": {
+    "weight_kg": [
+      "bci_residual",
+      "bci_w_over_l",
+      "bci_w_over_l2",
+      "growth_percentile",
+      "log_w",
+      "sex_x_bci",
+      "sex_x_weight",
+      "weight_class"
+    ],
+    "body_length_cm": [
+      "age_class",
+      "bci_residual",
+      "bci_w_over_l",
+      "bci_w_over_l2",
+      "growth_percentile",
+      "length_class",
+      "log_l",
+      "sex_x_bci",
+      "sex_x_length"
+    ],
+    "high_intensity_day": [
+      "day",
+      "n_captures"
+    ]
+  },
+  "note": "Biometric models exclude tautological transforms of the target (log_w, BCI ratios built from weight/length, etc.) for honest R\u00b2.",
+  "honest_baselines": {
+    "weight_kg": {
+      "model": "catboost",
+      "rmse": 1.189743627225777,
+      "mae": 0.9608158550652501,
+      "r2": 0.2878613865490428
+    }
+  }
+}

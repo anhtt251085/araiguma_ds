@@ -1,0 +1,178 @@
+# Offline / CI smoke-test config (no geocoding or weather API calls)
+project:
+  name: raccoon_capture_ds
+  version: "1.0.0"
+  locale: ja_JP
+  timezone: Asia/Tokyo
+  random_seed: 42
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  enriched: data/enriched
+  external: data/external
+  models: models
+  figures: outputs/figures
+  reports: outputs/reports
+  maps: outputs/maps
+  tables: outputs/tables
+  predictions: outputs/predictions
+
+io:
+  encoding_candidates: ["utf-8-sig", "utf-8", "cp932", "shift_jis", "euc-jp"]
+
+schema:
+  rename_map:
+    Capture Date: capture_date
+    Capture Time: capture_time
+    Tool: tool
+    Address: address
+    District: district
+    Sex: sex
+    Body Length: body_length_cm
+    Weight: weight_kg
+    Latitude: lat
+    Longitude: lon
+
+cleaning:
+  drop_duplicates: true
+  duplicate_subset: ["capture_date", "capture_time", "address", "sex", "body_length_cm", "weight_kg"]
+  body_length_cm:
+    min: 20
+    max: 120
+  weight_kg:
+    min: 0.5
+    max: 25.0
+  sex_map:
+    オス: male
+    雄: male
+    M: male
+    male: male
+    メス: female
+    雌: female
+    F: female
+    female: female
+  missing_strategy:
+    numeric: median_by_sex_district
+    categorical: mode
+
+crs:
+  geographic: "EPSG:4326"
+  projected: "EPSG:6677"
+  city_center:
+    lat: 35.6895
+    lon: 136.8816
+
+features:
+  rolling_windows: [7, 30, 90]
+  seasons:
+    spring: [3, 4, 5]
+    summer: [6, 7, 8]
+    autumn: [9, 10, 11]
+    winter: [12, 1, 2]
+  breeding_months: [2, 3, 4, 5]
+  harvest_months: [9, 10, 11]
+  age_thresholds_cm:
+    juvenile_max: 45
+    subadult_max: 55
+
+geocoding:
+  provider: google
+  backup_provider: nominatim
+  google_api_key_env: GOOGLE_MAPS_API_KEY
+  user_agent: raccoon_ds_research/1.0
+  google_rate_limit_seconds: 0.2
+  nominatim_rate_limit_seconds: 2.0
+  rate_limit_seconds: 0.2
+  cache_path: data/external/geocode_cache.parquet
+  country_codes: ["jp"]
+  enabled: false
+
+weather:
+  provider: open_meteo
+  cache_path: data/external/weather_cache.parquet
+  enabled: false
+  variables:
+    - temperature_2m
+    - relative_humidity_2m
+    - precipitation
+
+waterways:
+  enabled: false
+  provider: osm
+  cache_path: data/external/waterways_ota.gpkg
+  place: "太田市, 群馬県, Japan"
+  tags: ["river", "stream", "canal", "drain"]
+  max_distance_m: 10000
+
+forest:
+  enabled: false
+  provider: osm
+  cache_path: data/external/forests_ota.gpkg
+  place: "太田市, 群馬県, Japan"
+  osm_tags:
+    landuse: ["forest"]
+    natural: ["wood"]
+  max_distance_m: 10000
+
+farmland:
+  enabled: false
+  provider: osm
+  cache_path: data/external/farmland_ota.gpkg
+  place: "太田市, 群馬県, Japan"
+  osm_tags:
+    landuse: ["farmland", "orchard", "meadow"]
+  max_distance_m: 10000
+
+urban:
+  enabled: false
+  provider: osm
+  cache_path: data/external/urban_ota.gpkg
+  place: "太田市, 群馬県, Japan"
+  osm_tags:
+    landuse: ["residential", "commercial", "industrial", "retail"]
+
+landscape:
+  enabled: false
+  buffer_radii_m: [100, 250, 500, 1000]
+  elevation:
+    enabled: false
+
+ndvi:
+  enabled: false
+  provider: none
+  cache_path: data/external/ndvi_cache.parquet
+
+modeling:
+  targets:
+    regression: ["weight_kg", "body_length_cm"]
+    classification: ["sex", "age_class", "high_risk_district"]
+  test_size: 0.2
+  temporal_split: true
+  holdout_months: 6
+  cv:
+    strategy: spatial_temporal_block
+    n_splits: 3
+    group_cols: ["district", "year"]
+  models:
+    regression: ["ridge", "random_forest"]
+    classification: ["logistic", "random_forest"]
+  calibrate_classifiers: false
+
+spatial:
+  kde_bandwidth_m: 500
+  dbscan_eps_m: 800
+  dbscan_min_samples: 5
+  hdbscan_min_cluster_size: 8
+  hotspot_significance: 0.05
+
+optimization:
+  n_traps: 10
+  max_distance_between_traps_m: 2000
+  budget: 1000000
+  objectives: ["hotspot_coverage", "cost", "accessibility"]
+
+reporting:
+  formats: ["md", "html"]
+  title: "Raccoon Capture Smoke Test Report"
+  author: "Research Pipeline"

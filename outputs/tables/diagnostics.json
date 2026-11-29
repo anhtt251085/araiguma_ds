@@ -1,0 +1,16 @@
+{
+  "shapiro_weight_kg": {
+    "statistic": 0.9661743527571233,
+    "pvalue": 2.524903850308687e-09
+  },
+  "shapiro_body_length_cm": {
+    "statistic": 0.8479617021107729,
+    "pvalue": 1.5651155654928575e-21
+  },
+  "adf_monthly_captures": {
+    "adf_stat": -3.5595143157593654,
+    "pvalue": 0.0065839026614444435,
+    "usedlag": 3,
+    "nobs": 44
+  }
+}

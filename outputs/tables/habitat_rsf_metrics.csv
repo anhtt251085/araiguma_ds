@@ -1,0 +1,3 @@
+model,roc_auc_blocked,roc_auc_random_split,roc_auc,n_train,n_test,n_background,n_presence,spatial_block_m,primary,note
+logistic_glm,0.6395958210228432,0.6830769230769231,0.6395958210228432,996,332,600,728,2000.0,True,blocked_cv_is_primary; random_split_is_optimistic
+random_forest,0.6826598382985607,0.9704029304029305,0.6826598382985607,996,332,600,728,2000.0,False,blocked_cv_is_primary; random_split_is_optimistic
